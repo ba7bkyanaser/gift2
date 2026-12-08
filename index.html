@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09051d">
+<title>Our Little Universe ✦</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--night:#080519;--violet:#b69aff;--pink:#ffacd5;--gold:#f5dda0;--cream:#fff5df;--muted:#c9bddf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#38205d 0,#160d32 38%,#080519 78%);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,.intro,.modal,.music-pill,.top-nav{position:relative;z-index:1}
+.intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 45%,#38205df2,#080519fa 72%);transition:opacity .9s,visibility .9s}
+.intro.hide{opacity:0;visibility:hidden}.envelope{width:min(450px,92vw);text-align:center;padding:42px 27px;border:1px solid #f5dda066;border-radius:30px;background:linear-gradient(145deg,#ffffff13,#ffffff05);box-shadow:0 0 90px #b69aff25,inset 0 0 35px #fff1}
+.moon{font-size:60px;filter:drop-shadow(0 0 20px #ffe9a6);animation:float 4s ease-in-out infinite}
+.eyebrow{letter-spacing:3px;color:var(--gold);font-size:10px;font-weight:700}
+.intro h1,.hero h1,.section-title,.quote h2{font-family:'Cormorant Garamond',serif;font-weight:600}
+.intro h1{font-size:clamp(42px,9vw,58px);margin:14px 0 8px;color:#ffe8b1}
+.intro p{color:#e7dafa;line-height:1.9;margin-bottom:25px}
+.magic-btn{border:0;border-radius:99px;padding:14px 29px;background:linear-gradient(100deg,#f5dda0,#ffacd5);color:#27153c;font:700 14px 'DM Sans';cursor:pointer;box-shadow:0 0 30px #ffacd855;transition:.25s}
+.magic-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 42px #ffacd899}
+.top-nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;gap:26px;padding:24px 15px;font-size:11px;letter-spacing:1.5px;color:#d9cbed}
+.top-nav a{color:inherit;text-decoration:none;opacity:.8}.top-nav a:hover{color:var(--gold);opacity:1}
+header{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 22px 75px;position:relative}
+.hero{max-width:850px}.hero h1{font-size:clamp(58px,10vw,108px);line-height:.95;margin:20px 0;color:#fff0c6;text-shadow:0 0 35px #ffdc9b60}
+.hero h1 em{color:var(--pink);font-weight:500}.hero .lead{font-size:clamp(15px,2vw,18px);color:#e6d9f5;line-height:2;max-width:650px;margin:25px auto}
+.orbit{width:190px;height:190px;border:1px solid #f5dda066;border-radius:50%;margin:35px auto 0;display:grid;place-items:center;position:relative;box-shadow:0 0 65px #b69aff22,inset 0 0 45px #b69aff18}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffacd855;border-radius:50%;inset:20px;transform:rotate(35deg) scaleX(1.5)}.orbit:after{transform:rotate(-35deg) scaleX(1.5)}
+.orbit span{font-size:60px;filter:drop-shadow(0 0 18px #f5dda0);animation:float 4s ease-in-out infinite}
+.scroll-cue{margin-top:48px;color:#b9a9d2;font-size:10px;letter-spacing:3px}.scroll-cue span{display:block;font-size:22px;margin-top:8px;animation:bob 1.8s infinite}
+section{max-width:1100px;margin:auto;padding:90px 24px;position:relative}
+.section-head{text-align:center;margin:0 auto 42px;max-width:700px}.section-head .eyebrow{margin-bottom:12px}.section-title{font-size:clamp(40px,7vw,62px);color:#ffe8b1;margin:0 0 10px;line-height:1.05}
+.section-head p{color:var(--muted);line-height:1.9;font-size:14px}
+.intro-note{max-width:820px;margin:0 auto;padding:40px 38px;border:1px solid #f5dda044;border-radius:26px;background:linear-gradient(135deg,#ffffff10,#b69aff0a);text-align:center;box-shadow:0 20px 65px #0003}
+.intro-note .ornament{font-size:25px;color:var(--gold)}.intro-note h2{font:600 40px 'Cormorant Garamond';color:#ffe8b1;margin:12px 0}.intro-note p{color:#e7dafa;line-height:2.1;font-size:15px;margin:0}
+.memory-section{padding-top:78px;padding-bottom:95px}
+.memory-section:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#f5dda055,transparent)}
+.chapter{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:12px;color:var(--pink);font-size:10px;letter-spacing:3px;font-weight:700}
+.chapter:before,.chapter:after{content:"";height:1px;width:42px;background:#ffacd566}
+.pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:920px;margin:0 auto}
+.memory{position:relative;border:1px solid #e8d2ff35;border-radius:24px;padding:10px;background:linear-gradient(145deg,#ffffff17,#ffffff05);box-shadow:0 15px 40px #0005;cursor:pointer;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.memory:hover{transform:translateY(-7px);border-color:#ffdb9caa;box-shadow:0 22px 55px #b69aff30}
+.memory img{width:100%;height:390px;object-fit:cover;border-radius:16px;display:block;transition:transform .55s}.memory:hover img{transform:scale(1.035)}
+.memory:after{content:"✦";position:absolute;top:18px;left:19px;color:#ffe9a6;text-shadow:0 0 14px #fff;font-size:20px;pointer-events:none}
+.caption{padding:16px 9px 10px;text-align:center}.caption strong{display:block;color:#ffe8b1;font:600 29px 'Cormorant Garamond'}.caption small{color:#cdbfe4;font-size:12px;line-height:1.7}.tap{display:block;margin-top:10px;font-size:9px;letter-spacing:1.5px;color:#ffb9dc;text-transform:uppercase}
+.interlude{max-width:780px;margin:0 auto;text-align:center;padding:45px 26px}.interlude .big-star{font-size:36px;color:var(--gold);text-shadow:0 0 25px #f5dda0}.interlude p{font:500 clamp(25px,5vw,38px) 'Cormorant Garamond';color:#f5e9ff;line-height:1.4;margin:16px 0}.interlude small{color:#a99ac5;letter-spacing:2px;font-size:9px}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:35px auto 0;max-width:900px}
+.reason{padding:25px 18px;border:1px solid #c9aaff30;border-radius:20px;background:#ffffff09;text-align:center;transition:.3s}.reason:hover{transform:translateY(-5px);background:#ffffff12;border-color:#f5dda077}
+.reason span{font-size:27px}.reason h3{font:600 25px 'Cormorant Garamond';color:#ffe8b1;margin:12px 0 5px}.reason p{font-size:12px;line-height:1.8;color:#c9bddf;margin:0}
+.star-game{max-width:850px;margin:0 auto;text-align:center;padding:40px 22px;border:1px solid #f5dda044;border-radius:28px;background:linear-gradient(140deg,#ffffff10,#b69aff0b)}
+.star-buttons{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:25px 0}.star-choice{border:1px solid #f5dda066;background:#ffffff0b;border-radius:50%;width:72px;height:72px;font-size:30px;cursor:pointer;transition:.3s}.star-choice:hover{transform:scale(1.16) rotate(12deg);box-shadow:0 0 28px #f5dda055}
+#starMessage{min-height:60px;color:#ffe8b1;font:500 27px 'Cormorant Garamond';line-height:1.4}
+.quote{max-width:820px;margin:35px auto 65px;text-align:center;padding:48px 28px;border:1px solid #f5dda055;border-radius:28px;background:linear-gradient(135deg,#ffffff10,#b69aff0d);box-shadow:0 0 70px #b69aff16}
+.quote .spark{font-size:26px;color:var(--gold)}.quote h2{font-size:clamp(38px,7vw,54px);color:#ffe8b1;margin:14px 0}.quote p{line-height:2.2;color:#eee4fa;font-size:15px}
+footer{text-align:center;padding:45px 20px 90px;color:#a99bc8;font-size:10px;letter-spacing:2px}
+.music-pill{position:fixed;bottom:18px;left:18px;z-index:10;border:1px solid #f5dda066;border-radius:99px;padding:10px 15px;background:#160d32e8;backdrop-filter:blur(12px);display:flex;align-items:center;gap:9px;color:#ffe8b1;font:600 11px 'DM Sans';cursor:pointer}
+.disc{font-size:18px;animation:spin 7s linear infinite}
+.modal{position:fixed;inset:0;z-index:40;background:#050311ed;backdrop-filter:blur(15px);display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}
+.modal-card{width:min(900px,96vw);max-height:94vh;overflow:auto;border:1px solid #f5dda077;border-radius:25px;background:linear-gradient(145deg,#21143c,#0e0924);padding:14px;box-shadow:0 0 80px #b69aff40;position:relative;text-align:center}
+.modal img{max-width:100%;max-height:66vh;object-fit:contain;border-radius:16px;display:block;margin:auto}
+.close{position:absolute;top:18px;left:18px;border:1px solid #fff5;background:#0b071dcc;color:white;border-radius:50%;width:39px;height:39px;font-size:22px;cursor:pointer;z-index:2}
+.modal h3{font:600 34px 'Cormorant Garamond';color:#ffe8b1;margin:13px 0 2px}.modal p{color:#d6c8eb;margin:0 0 10px;font-size:13px}.sound-note{font-size:10px;color:#ad9bcf!important}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(7px)}}
+@media(max-width:760px){.top-nav{gap:14px;font-size:9px}.pair-grid{gap:13px}.memory img{height:280px}.reasons{grid-template-columns:1fr}.reason{padding:20px}}
+@media(max-width:480px){.top-nav{gap:10px;letter-spacing:.5px}.pair-grid{grid-template-columns:1fr;max-width:390px}.memory img{height:340px}.intro-note{padding:30px 22px}.music-pill{bottom:12px;left:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="intro" id="intro"><div class="envelope"><div class="moon">🌙</div><div class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</div><h1>Somewhere in the stars…</h1><p>A tiny world filled with little moments,<br>soft magic, and memories worth keeping.</p><button class="magic-btn" id="enter">Enter our universe ✨</button></div></div>
+<audio id="song" src="assets/law-ala-albi.mp3" loop preload="auto"></audio><audio id="memorySound" preload="auto"></audio>
+<button class="music-pill" id="musicToggle"><span class="disc">♫</span><span id="musicLabel">Play our song</span></button>
+<main>
+<nav class="top-nav"><a href="#beginning">THE BEGINNING</a><a href="#memories">MEMORIES</a><a href="#little-things">LITTLE THINGS</a><a href="#wish">A WISH</a></nav>
+<header id="beginning"><div class="hero"><div class="eyebrow">✧ A STORY WRITTEN IN STARDUST ✧</div><h1>You are my<br><em>favorite</em> universe.</h1><p class="lead">Some people make ordinary days feel a little more magical. This little corner of the universe is for you — for the smiles, the silly moments, and all the memories that deserve their own constellation.</p><div class="orbit"><span>💫</span></div><div class="scroll-cue">KEEP SCROLLING TO EXPLORE<span>⌄</span></div></div></header>
+<section>
+ <div class="intro-note"><div class="ornament">✦ ☾ ✦</div><h2>A note from my heart</h2><p>I wanted to make you something you could open whenever you need a little smile. Not just a collection of pictures, but a tiny place where every memory has a home, every star has a story, and the sweetest moments can live a little longer.</p></div>
+</section>
+<section id="memories" class="memory-section">
+ <div class="section-head"><div class="eyebrow">CHAPTER ONE · THE LITTLE MOMENTS</div><h2 class="section-title">A sky full of memories</h2><p>Every picture is a little window back to a moment I never want to forget. Tap a photo to open it and discover its own little sound.</p></div>
+ <div class="chapter">01 — THE FIRST SPARK</div>
+ <div class="pair-grid">
+  <article class="memory" data-index="0"><img src="assets/memory-1.webp" alt="A favorite memory"><div class="caption"><strong>The First Spark</strong><small>A little moment that shines a lot brighter in my memory.</small><span class="tap">✦ OPEN THIS MEMORY ✦</span></div></article>
+  <article class="memory" data-index="1"><img src="assets/memory-2.webp" alt="A favorite memory"><div class="caption"><strong>That Lovely Smile</strong><small>Proof that the smallest moments can mean the most.</small><span class="tap">✦ OPEN THIS MEMORY ✦</span></div></article>
+ </div>
+</section>
+<div class="interlude"><div class="big-star">✧</div><p>“Some memories don't need a date.<br>They just need a place in your heart.”</p><small>— A LITTLE THOUGHT FOR YOU —</small></div>
+<section class="memory-section">
+ <div class="chapter">02 — IN OUR OWN ORBIT</div>
+ <div class="pair-grid">
+  <article class="memory" data-index="2"><img src="assets/memory-3.webp" alt="A favorite memory"><div class="caption"><strong>Our Own Little Orbit</strong><small>Somewhere between a laugh and a look, time slows down.</small><span class="tap">✦ OPEN THIS MEMORY ✦</span></div></article>
+  <article class="memory" data-index="3"><img src="assets/memory-4.webp" alt="A favorite memory"><div class="caption"><strong>A Touch of Magic</strong><small>If I could bottle a feeling, this moment would be inside.</small><span class="tap">✦ OPEN THIS MEMORY ✦</span></div></article>
+ </div>
+</section>
+<div class="interlude"><div class="big-star">☽</div><p>“The best kind of magic is simply having someone who makes you feel lucky to be here.”</p><small>— BETWEEN THE STARS —</small></div>
+<section class="memory-section">
+ <div class="chapter">03 — MORE CHAPTERS TO COME</div>
+ <div class="pair-grid">
+  <article class="memory" data-index="4"><img src="assets/memory-5.webp" alt="A favorite memory"><div class="caption"><strong>A Star Close By</strong><small>A favorite face, a favorite feeling, a favorite little memory.</small><span class="tap">✦ OPEN THIS MEMORY ✦</span></div></article>
+  <article class="memory" data-index="5"><img src="assets/memory-6.webp" alt="A favorite memory"><div class="caption"><strong>To Be Continued…</strong><small>Because the sweetest stories always have another page.</small><span class="tap">✦ OPEN THIS MEMORY ✦</span></div></article>
+ </div>
+</section>
+<section id="little-things">
+ <div class="section-head"><div class="eyebrow">CHAPTER TWO · THE LITTLE THINGS</div><h2 class="section-title">Things that make you, you</h2><p>Not a checklist. Just a few little things worth celebrating.</p></div>
+ <div class="reasons">
+  <div class="reason"><span>🌙</span><h3>Your energy</h3><p>You make a regular moment feel like a scene from a lovely movie.</p></div>
+  <div class="reason"><span>✨</span><h3>Your smile</h3><p>A tiny bit of sunshine, even on the most ordinary day.</p></div>
+  <div class="reason"><span>🪄</span><h3>Your magic</h3><p>That special something that makes you impossible to mistake for anyone else.</p></div>
+ </div>
+</section>
+<section>
+ <div class="section-head"><div class="eyebrow">A SMALL INTERACTIVE SURPRISE</div><h2 class="section-title">Pick a wishing star</h2><p>Choose one of the stars below. It has a little wish waiting just for you.</p></div>
+ <div class="star-game"><div class="star-buttons"><button class="star-choice" data-message="May your days be softer, brighter, and full of reasons to smile.">⭐</button><button class="star-choice" data-message="May every beautiful thing you dream of find its way to you.">🌟</button><button class="star-choice" data-message="May you always see yourself with the same magic I see in you.">💫</button><button class="star-choice" data-message="And may life keep surprising you with moments worth remembering.">✨</button></div><div id="starMessage">Tap a star and make a little wish…</div></div>
+</section>
+<section id="wish">
+ <div class="quote"><div class="spark">✧ ✦ ✧</div><h2>One last little wish</h2><p>I hope life gives you a thousand reasons to smile, places that make you feel at peace, and people who remind you how special you are.<br><br>Thank you for being part of these memories. And if the universe is kind, there are many more beautiful chapters waiting for us.<br><strong style="color:#ffe8b1">Keep shining, my favorite star. ♡</strong></p><div class="spark">☾ ✨ ☽</div></div>
+</section>
+<footer>MADE WITH A LITTLE LOVE & A LOT OF STARDUST ✦</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Memory viewer"><div class="modal-card"><button class="close" id="close" aria-label="Close">×</button><img id="modalImage" src="" alt="Memory"><h3 id="modalTitle"></h3><p id="modalCaption"></p><p class="sound-note" id="soundNote">♫ A little sound from this memory</p></div></div>
+<script>
+const song=document.getElementById('song'),sound=document.getElementById('memorySound'),intro=document.getElementById('intro'),modal=document.getElementById('modal'),label=document.getElementById('musicLabel');
+song.volume=.16;
+const titles=['The First Spark','That Lovely Smile','Our Own Little Orbit','A Touch of Magic','A Star Close By','To Be Continued…'];
+const captions=['A little moment that shines a lot brighter in my memory.','Proof that the smallest moments can mean the most.','Somewhere between a laugh and a look, time slows down.','If I could bottle a feeling, this moment would be inside.','A favorite face, a favorite feeling, a favorite little memory.','Because the sweetest stories always have another page.'];
+// Each of the three supplied videos is used once only. The remaining photos are intentionally silent.
+const uniqueSounds={0:'assets/memory-sound-1.mp3',1:'assets/memory-sound-2.mp3',2:'assets/memory-sound-3.mp3'};
+function startMusic(){song.play().then(()=>label.textContent='Pause our song').catch(()=>label.textContent='Tap to play our song')}
+document.getElementById('enter').addEventListener('click',()=>{intro.classList.add('hide');startMusic()});
+document.getElementById('musicToggle').addEventListener('click',()=>{if(song.paused)startMusic();else{song.pause();label.textContent='Play our song'}});
+function openMemory(i){
+ const img=document.querySelector(`.memory[data-index="${i}"] img`);
+ document.getElementById('modalImage').src=img.src;document.getElementById('modalTitle').textContent=titles[i];document.getElementById('modalCaption').textContent=captions[i];
+ modal.classList.add('open');sound.pause();sound.currentTime=0;sound.removeAttribute('src');
+ if(uniqueSounds[i]){sound.src=uniqueSounds[i];sound.volume=.96;document.getElementById('soundNote').textContent='♫ A unique sound from one of your videos';sound.play().catch(()=>{})}
+ else{document.getElementById('soundNote').textContent='♡ Let the background song play with this memory'}
+ if(!song.paused)song.volume=.09;
+}
+function closeMemory(){modal.classList.remove('open');sound.pause();sound.currentTime=0;if(!song.paused)song.volume=.16}
+document.querySelectorAll('.memory').forEach(card=>card.addEventListener('click',()=>openMemory(Number(card.dataset.index))));
+document.getElementById('close').addEventListener('click',closeMemory);modal.addEventListener('click',e=>{if(e.target===modal)closeMemory()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMemory()});
+sound.addEventListener('ended',()=>{if(!song.paused)song.volume=.16});
+document.querySelectorAll('.star-choice').forEach(b=>b.addEventListener('click',()=>{document.getElementById('starMessage').textContent=b.dataset.message;document.getElementById('starMessage').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:450})}));
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let w,h,stars=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(190,Math.floor(innerWidth/6))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,a:Math.random(),s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<.15)s.s*=-1;ctx.globalAlpha=s.a;ctx.fillStyle='#fff3d1';ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+</script>
+</body></html>
